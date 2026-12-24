@@ -253,14 +253,15 @@ fieldset{border:0;margin:0;padding:0}
 
 <style>
 #pintu{position:fixed;z-index:50;inset:0;width:100%;max-width:480px;margin:0 auto;overflow:hidden;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:var(--ungu);display:block}
-#pintu i{position:absolute;top:0;bottom:0;width:50.200%;background:url(kain.webp) center/44px;transition:transform 1.900s cubic-bezier(.6,0,.2,1)}
-#pintu i::before{content:"";position:absolute;inset:0;background:url(rebung-lembut.webp) bottom center/110px 42px repeat-x,linear-gradient(90deg,rgba(110,86,54,.09),rgba(255,248,242,.18) 30%,rgba(110,86,54,.03) 55%,rgba(255,248,242,.16) 78%,rgba(110,86,54,.08))}
+#pintu i{position:absolute;top:0;bottom:0;width:50.200%;background:url(pintu-bawah.webp) left bottom/200% auto no-repeat,url(pintu-atas.webp) left top/200% auto no-repeat,url(tirai.webp) left top/200% 100% no-repeat,#e6d9c4;transition:transform 1.900s cubic-bezier(.6,0,.2,1)}
+#pintu i::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 46%,rgba(255,250,236,.55),transparent 62%)}
+#pintu .ka::before{background:radial-gradient(circle at 0 46%,rgba(255,250,236,.55),transparent 62%)}
 #pintu i::after{content:"";position:absolute;top:0;bottom:0;width:11px;background:url(jalur-lembut.webp) top/11px auto repeat-y;box-shadow:0 0 8px rgba(90,66,36,.22)}
-#pintu .ki{left:0}#pintu .ka{right:0;background-position:100% 0}
+#pintu .ki{left:0}#pintu .ka{right:0;background-position:right bottom,right top,right top,0 0}
 #pintu .ki::after{right:0;transform:scaleX(-1)}#pintu .ka::after{left:0}
 #pintu .tajuk{position:absolute;left:50%;top:46%;width:236px;padding:48px 18px 50px;transform:translate(-50%,-50%);text-align:center;transition:opacity .5s,transform .7s;font:400 24px/1.2 'Pinyon Script',cursive;white-space:nowrap}
 #pintu .tajuk>*{position:relative}
-#pintu .tajuk .gerbang{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 12px rgba(90,66,36,.24))}
+#pintu .tajuk .gerbang{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 20px rgba(90,66,36,.38))}
 #pintu .gerbang *{vector-effect:non-scaling-stroke}
 #pintu .wal{font-size:19px;line-height:1.5}
 #pintu .dua{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:5px}

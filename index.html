@@ -245,6 +245,9 @@ h2{font-size:32px}
   <div class="btns" style="margin-top:20px"><button class="btn" data-buka="rsvp">Sahkan kehadiran</button></div>
   <p style="margin-top:24px">Sebarang pertanyaan atau pengesahan kehadiran, sudilah kiranya WhatsApp wakil keluarga kami:</p>
   <div id="wakil" class="wakil"></div>
+  <h2 style="margin-top:34px">Ucapan tetamu</h2>
+  <div id="dinding" tabindex="0" role="region" aria-label="Ucapan tetamu"><p class="kosong">Ucapan dan doa daripada tetamu akan dipaparkan di sini.</p></div>
+  <div class="btns" style="margin-top:14px"><button class="btn b" data-buka="rsvp">Tulis ucapan</button></div>
   <p class="hakcipta">© 2026 Zuhair &amp; Aisyah<br>Hak cipta terpelihara<em>Terima kasih kerana menjadi<br>sebahagian daripada kisah kami</em></p>
 </section>
 <div class="rebung"></div>
@@ -264,6 +267,11 @@ h2{font-size:32px}
 .wakil a:nth-child(n+3){margin-top:12px}
 .wakil b{display:block;font-size:14px}
 .wakil i{display:block}
+#dinding{margin-top:10px;max-height:340px;overflow-y:auto}
+#dinding article{padding:12px 4px;border-bottom:1px solid #e4d6bb;overflow-wrap:anywhere}
+#dinding article p{font-style:italic;line-height:1.4}
+#dinding article b{display:block;margin-top:3px;font-size:15px;color:var(--ungu)}
+#dinding .kosong{font-size:15px;font-style:italic;color:var(--ungu)}
 .wakil u{text-underline-offset:3px;text-decoration-color:#bf9f66}
 #bar{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:var(--bar);display:grid;grid-template-columns:repeat(5,1fr);background:#fffaf4;border-top:1px solid #ddcdae}
 #bar button{border:0;background:none;color:var(--ungu);font:500 14px/1.1 'EB Garamond',serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0}
@@ -309,7 +317,7 @@ fieldset{border:0;margin:0;padding:0}
     <label>Nama<input type="text" id="fNama" maxlength="80" autocomplete="name"></label>
     <fieldset><legend>Kehadiran</legend><div class="pilih"><label><input type="radio" name="hadir" id="fYa" value="ya" checked><span>Hadir</span></label><label><input type="radio" name="hadir" id="fTak" value="tidak"><span>Tidak dapat hadir</span></label></div></fieldset>
     <label id="lBil">Bilangan tetamu<input type="number" id="fBil" min="1" max="20" value="2" inputmode="numeric"></label>
-    <label>Ucapan untuk pengantin<textarea id="fUcap" rows="2" maxlength="400" placeholder="Tidak wajib"></textarea></label>
+    <label>Ucapan untuk pengantin<textarea id="fUcap" rows="2" maxlength="400" placeholder="Tidak wajib"></textarea><span class="nota" style="font-weight:400">Ucapan dan nama anda akan dipaparkan di laman ini.</span></label>
     <p id="ralat" role="alert" hidden></p>
     <button class="btn" id="hantar">Hantar RSVP</button>
     <div class="btns" id="ganti" hidden><a class="btn" id="wa0" target="_blank" rel="noopener">WhatsApp Nasir (Ayah)</a><a class="btn" id="wa1" target="_blank" rel="noopener">WhatsApp Siti Nor (Ibu)</a></div>
@@ -475,6 +483,16 @@ if(!pelan.matches)gambar.decode().then(hidupkan).catch(()=>{kanvas.hidden=true;g
 /* RSVP: disimpan terus untuk dashboard keluarga; WhatsApp jika simpanan gagal */
 const DATA='https://dashboard-kahwin-default-rtdb.asia-southeast1.firebasedatabase.app/rsvp-bertandang';
 $('nota').textContent='Jawapan anda terus sampai kepada keluarga pengantin.';
+/* ucapan tetamu, terbaru di atas; dimuat semula setiap minit semasa laman dilihat */
+async function muatUcapan(){
+  try{
+    const x=await fetch(DATA+'.json',{cache:'no-store'});if(!x.ok)return;
+    const a=Object.values(await x.json()||{}).filter(u=>u&&u.ucapan).sort((p,q)=>q.at-p.at).slice(0,200);
+    if(!a.length)return;
+    $('dinding').replaceChildren(...a.map(u=>{const k=document.createElement('article'),p=document.createElement('p'),b=document.createElement('b');p.textContent='“'+u.ucapan+'”';b.textContent=u.nama;k.append(p,b);return k}));
+  }catch{}
+}
+muatUcapan();setInterval(()=>{if(!document.hidden)muatUcapan()},60000);
 const semak=()=>{$('lBil').style.display=$('fYa').checked?'':'none'};semak();
 const ralat=t=>{$('ralat').textContent=t;$('ralat').hidden=false};
 let idRsvp='';
@@ -489,7 +507,7 @@ $('borang').addEventListener('submit',async e=>{
   try{
     const x=await fetch(DATA+'/'+idRsvp+'.json?print=silent',{method:'PUT',signal:henti.signal,body:JSON.stringify({nama,hadir:ya,bil,ucapan,at:{'.sv':'timestamp'}})});
     if(!x.ok)throw 0;
-    t.textContent='RSVP diterima';$('fUcap').value='';
+    t.textContent='RSVP diterima';$('fUcap').value='';muatUcapan();
     $('nota').textContent=ya?'Terima kasih, '+nama+'. Jumpa di majlis nanti, InsyaAllah.':'Terima kasih, '+nama+', atas doa dan ingatan.';
   }catch{
     const m=['Assalamualaikum. RSVP Majlis Bertandang Zuhair & Aisyah, Ahad, 4 April 2027.','','Nama: '+nama,'Kehadiran: '+(ya?'Hadir, '+bil+' orang':'Tidak dapat hadir')];

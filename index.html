@@ -66,11 +66,11 @@ h2{font-size:32px}
 #muka .bila{font-weight:600;font-size:16px;line-height:1.3}
 #muka #langsir{position:absolute;top:0;left:0;right:0;aspect-ratio:1080/620;background:url(atas-3.webp) top/100% auto no-repeat;transform-origin:50% 0;animation:kain 7s ease-in-out infinite alternate}
 @keyframes kain{from{transform:scale(1,.985) skewX(-.35deg)}to{transform:scale(1.012,1.03) skewX(.35deg)}}
-#pentas{position:relative;width:100%;aspect-ratio:1080/944;flex:none}
-#lapis{position:absolute;top:0;left:-8.75%;width:117.5%;height:100%}
+#pentas{position:relative;width:100%;aspect-ratio:1080/928;flex:none}
+#lapis{position:absolute;bottom:9.2%;left:-8.75%;width:117.5%;aspect-ratio:1350/1004}
 #lapis>*{position:absolute;inset:0;width:100%;height:100%}
-#pentas .depan{transform-origin:50% 100%;animation:bunga 5.5s ease-in-out infinite alternate}
-@keyframes bunga{from{transform:scale(1.04,1.03) translateX(-.7%) rotate(-.7deg)}to{transform:scale(1.04,1.09) translateX(.7%) rotate(.7deg)}}
+#pentas .depan{position:absolute;bottom:0;left:-8.75%;width:117.5%;height:auto;max-width:none;transform-origin:50% 100%;animation:bunga 5.5s ease-in-out infinite alternate}
+@keyframes bunga{from{transform:scale(1.4,1.4) translateX(-.5%) rotate(-.5deg)}to{transform:scale(1.4,1.46) translateX(.5%) rotate(.5deg)}}
 #bunga img{position:absolute;height:auto;max-width:none;will-change:transform;animation:goyang 3.4s ease-in-out infinite alternate}
 @keyframes goyang{from{transform:translate(-1.4%,.8%) rotate(calc(var(--r) - 3.4deg)) scaleX(var(--f))}to{transform:translate(1.4%,-.8%) rotate(calc(var(--r) + 3.4deg)) scale(calc(var(--f)*1.02),1.02)}}
 #lampu b{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0 9%,rgba(255,221,145,.85) 16%,rgba(255,213,122,0) 68%);animation:kelip 2.6s ease-in-out infinite alternate}
@@ -97,8 +97,8 @@ h2{font-size:32px}
   </div>
   <div id="pentas" role="img" aria-label="Ilustrasi Zuhair dan Aisyah berbusana songket krim di hadapan pelamin putih">
     <div id="lapis"><img src="belakang-3.webp" width="1350" height="1004" alt=""><div id="bunga"></div><div id="lampu"></div>
-    <img id="orang" src="orang-8.webp" width="1350" height="1004" alt=""><canvas id="gerak" width="1350" height="1004" hidden></canvas>
-    <img class="depan" src="depan-2.webp" width="1350" height="1004" alt=""><div id="kilau"></div></div>
+    <img id="orang" src="orang-8.webp" width="1350" height="1004" alt=""><canvas id="gerak" width="1350" height="1004" hidden></canvas><div id="kilau"></div></div>
+    <img class="depan" src="depan-2.webp" width="1350" height="1004" alt="">
   </div>
 </section>
 

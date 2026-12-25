@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Zuhair &amp; Aisyah | Majlis Bertandang</title>
-<meta name="claude:search" content="Jemputan digital Majlis Bertandang Zuhair dan Aisyah dengan langsir yang dibuka, kad bergerbang emas, ilustrasi pengantin tanpa wajah, kira detik, lokasi, kalendar dan borang RSVP melalui WhatsApp. Digital wedding reception invitation in Malay.">
+<meta name="claude:search" content="Jemputan digital Majlis Bertandang Zuhair dan Aisyah dengan langsir yang dibuka, kad bergerbang emas, ilustrasi pengantin tanpa wajah, kira detik, lokasi, kalendar dan borang RSVP. Digital wedding reception invitation in Malay.">
 <meta name="description" content="Jemputan Majlis Bertandang Zuhair &amp; Aisyah. Ahad, 4 April 2027.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#d9cdb9">
@@ -233,6 +233,7 @@ fieldset{border:0;margin:0;padding:0}
 .pilih input:checked+span{background:var(--ungu);border-color:var(--ungu);color:#fff8f3}
 .pilih input:focus-visible+span{outline:3px solid var(--emas);outline-offset:3px}
 .nota{font-size:16px;line-height:1.4}
+[hidden]{display:none!important}
 #ralat{color:#a3203f;font-weight:600}
 </style>
 <dialog id="hubungi" aria-labelledby="h1a"><h2 id="h1a" tabindex="-1" autofocus>Hubungi</h2><p>Wakil keluarga pengantin lelaki. Tekan nombor untuk WhatsApp.</p><div id="wakil2" class="wakil"></div><button class="btn b tutup">Tutup</button></dialog>
@@ -244,9 +245,9 @@ fieldset{border:0;margin:0;padding:0}
     <fieldset><legend>Kehadiran</legend><div class="pilih"><label><input type="radio" name="hadir" id="fYa" value="ya" checked><span>Hadir</span></label><label><input type="radio" name="hadir" id="fTak" value="tidak"><span>Tidak dapat hadir</span></label></div></fieldset>
     <label id="lBil">Bilangan tetamu<input type="number" id="fBil" min="1" max="20" value="2" inputmode="numeric"></label>
     <label>Ucapan untuk pengantin<textarea id="fUcap" rows="2" maxlength="400" placeholder="Tidak wajib"></textarea></label>
-    <fieldset><legend>Hantar kepada</legend><div class="pilih"><label><input type="radio" name="kpd" id="k0" checked><span>Nasir (Ayah)</span></label><label><input type="radio" name="kpd" id="k1"><span>Siti Nor (Ibu)</span></label></div></fieldset>
     <p id="ralat" role="alert" hidden></p>
-    <a class="btn" id="hantar" target="_blank" rel="noopener" href="#">Hantar melalui WhatsApp</a>
+    <button class="btn" id="hantar">Hantar RSVP</button>
+    <div class="btns" id="ganti" hidden><a class="btn" id="wa0" target="_blank" rel="noopener">WhatsApp Nasir (Ayah)</a><a class="btn" id="wa1" target="_blank" rel="noopener">WhatsApp Siti Nor (Ibu)</a></div>
     <p class="nota" id="nota"></p>
   </form>
   <button class="btn b tutup">Tutup</button></dialog>
@@ -338,17 +339,32 @@ const alamat='Fatimah Grand Hall, 3275, Jalan Meranti 4, Kampung Pulau Meranti, 
 $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20270404T030000Z/20270404T080000Z&text='+encodeURIComponent('Majlis Bertandang Zuhair & Aisyah')+'&location='+encodeURIComponent(alamat);
 $('salin').addEventListener('click',()=>{navigator.clipboard.writeText(alamat).then(()=>{$('salin').textContent='Alamat disalin'},()=>{$('salin').textContent='Tekan lama alamat untuk salin'})});
 
-/* RSVP melalui WhatsApp wakil keluarga */
-$('nota').textContent='WhatsApp akan dibuka dengan mesej siap ditulis. Tekan hantar di sana.';
-const susun=()=>{
-  const ya=$('fYa').checked,bil=Math.min(20,Math.max(1,parseInt($('fBil').value,10)||1)),u=$('fUcap').value.trim();
-  $('lBil').style.display=ya?'':'none';$('ralat').hidden=true;
-  const m=['Assalamualaikum. RSVP Majlis Bertandang Zuhair & Aisyah, Ahad, 4 April 2027.','','Nama: '+$('fNama').value.trim(),'Kehadiran: '+(ya?'Hadir, '+bil+' orang':'Tidak dapat hadir')];
-  if(u)m.push('Ucapan: '+u);
-  $('hantar').href='https://wa.me/'+W[$('k1').checked?1:0][2]+'?text='+encodeURIComponent(m.join('\n'))};
-susun();$('borang').addEventListener('input',susun);
-$('borang').addEventListener('submit',e=>{e.preventDefault();$('hantar').click()});
-$('hantar').addEventListener('click',e=>{if($('fNama').value.trim())return;e.preventDefault();$('ralat').textContent='Sila isi nama dahulu.';$('ralat').hidden=false;$('fNama').focus()});
+/* RSVP: disimpan terus untuk dashboard keluarga; WhatsApp jika simpanan gagal */
+const DATA='https://dashboard-kahwin-default-rtdb.asia-southeast1.firebasedatabase.app/rsvp-bertandang';
+$('nota').textContent='Jawapan anda terus sampai kepada keluarga pengantin.';
+const semak=()=>{$('lBil').style.display=$('fYa').checked?'':'none'};semak();
+const ralat=t=>{$('ralat').textContent=t;$('ralat').hidden=false};
+let idRsvp='';
+$('borang').addEventListener('input',()=>{semak();$('ralat').hidden=true;$('ganti').hidden=true;$('nota').textContent='Jawapan anda terus sampai kepada keluarga pengantin.';$('hantar').hidden=false;$('hantar').textContent='Hantar RSVP';$('hantar').disabled=false});
+$('borang').addEventListener('submit',async e=>{
+  e.preventDefault();const t=$('hantar');if(t.disabled)return;
+  const nama=$('fNama').value.trim(),ya=$('fYa').checked,ucapan=$('fUcap').value.trim(),bil=ya?Math.min(20,Math.max(1,parseInt($('fBil').value,10)||1)):0;
+  if(!nama){ralat('Sila isi nama dahulu.');$('fNama').focus();return}
+  $('ralat').hidden=true;t.disabled=true;t.textContent='Menghantar…';
+  idRsvp=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  const henti=new AbortController(),jam=setTimeout(()=>henti.abort(),12000);
+  try{
+    const x=await fetch(DATA+'/'+idRsvp+'.json?print=silent',{method:'PUT',signal:henti.signal,body:JSON.stringify({nama,hadir:ya,bil,ucapan,at:{'.sv':'timestamp'}})});
+    if(!x.ok)throw 0;
+    t.textContent='RSVP diterima';$('fUcap').value='';
+    $('nota').textContent=ya?'Terima kasih, '+nama+'. Jumpa di majlis nanti, InsyaAllah.':'Terima kasih, '+nama+', atas doa dan ingatan.';
+  }catch{
+    const m=['Assalamualaikum. RSVP Majlis Bertandang Zuhair & Aisyah, Ahad, 4 April 2027.','','Nama: '+nama,'Kehadiran: '+(ya?'Hadir, '+bil+' orang':'Tidak dapat hadir')];
+    if(ucapan)m.push('Ucapan: '+ucapan);
+    [0,1].forEach(k=>{$('wa'+k).href='https://wa.me/'+W[k][2]+'?text='+encodeURIComponent(m.join('\n'))});
+    t.hidden=true;$('ganti').hidden=false;ralat('RSVP belum dapat disimpan. Sila hantar melalui WhatsApp, mesej sudah siap ditulis.')
+  }finally{clearTimeout(jam)}
+});
 }
 </script>
 </body>

@@ -221,7 +221,8 @@ h2{font-size:32px}
 <style>
 .wakil{display:grid;grid-template-columns:repeat(2,1fr);margin-top:12px}
 .wakil a{display:block;padding:6px 2px;text-decoration:none;font-size:13px;line-height:1.35;white-space:nowrap}
-.wakil a+a{border-left:1px solid #e4d6bb}
+.wakil a:nth-child(even){border-left:1px solid #e4d6bb}
+.wakil a:nth-child(n+3){margin-top:12px}
 .wakil b{display:block;font-size:14px}
 .wakil i{display:block}
 .wakil u{text-underline-offset:3px;text-decoration-color:#bf9f66}
@@ -322,7 +323,7 @@ fieldset{border:0;margin:0;padding:0}
 <script>
 {
 const $=i=>document.getElementById(i);
-const W=[['NASIR','012-204 0141','60122040141','Ayah'],['SITI NOR','012-670 3435','60126703435','Ibu']];
+const W=[['NASIR','012-204 0141','60122040141','Ayah'],['SITI NOR','012-670 3435','60126703435','Ibu'],['RASYIDAH','011-6968 3264','601169683264','Adik'],['NABILA','013-990 1364','60139901364','Adik']];
 const baris=W.map(([n,t,w,h])=>`<a href="https://wa.me/${w}" target="_blank" rel="noopener" aria-label="WhatsApp ${n}, ${h}, ${t}"><b>${n}</b><i>(${h})</i><u>${t}</u></a>`).join('');
 $('wakil').innerHTML=$('wakil2').innerHTML=baris;
 

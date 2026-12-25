@@ -126,6 +126,45 @@ h2{font-size:32px}
 #jemputan .hos{line-height:1.35}
 @media(max-width:380px){.helai{padding-inline:40px}}
 </style>
+<style>
+/* ruang bawah kad dan kiri kanan skrin: corak songket, kelopak, rama-rama dan bunga yang bergerak perlahan */
+.helai>.hidup,#doa>.hidup{position:absolute;inset:0 11px;max-width:none;margin:0;overflow:hidden;pointer-events:none;container-type:size}
+.corak{position:absolute;inset:-56px;background:url(songket.webp) 0 0/56px;opacity:.30;animation:alir 26s linear infinite}
+.hidup>.pudar{position:absolute;inset:0;-webkit-mask:linear-gradient(90deg,#000,rgba(0,0,0,.28) 34% 66%,#000);mask:linear-gradient(90deg,#000,rgba(0,0,0,.28) 34% 66%,#000)}
+@keyframes alir{to{transform:translate(56px,56px)}}
+.gugur{position:absolute;top:-22px;width:12px;height:15px;border-radius:80% 10% 80% 30%;background:linear-gradient(135deg,#fffaf0,#dcc598);box-shadow:0 1px 3px rgba(120,90,40,.16);animation:gugur 16s linear infinite}
+@keyframes gugur{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(20px,calc(25cqh + 11px)) rotate(100deg)}50%{transform:translate(-8px,calc(50cqh + 22px)) rotate(190deg)}75%{transform:translate(18px,calc(75cqh + 33px)) rotate(290deg)}100%{transform:translate(0,calc(100cqh + 44px)) rotate(380deg)}}
+.bintik{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#d9a441 0 16%,rgba(226,184,96,.55) 28%,rgba(226,184,96,0) 68%);animation:nyala 4.4s ease-in-out infinite}
+@keyframes nyala{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:translateY(-12px) scale(1.15)}}
+.rama{position:absolute;width:26px;height:22px;filter:drop-shadow(0 3px 3px rgba(100,72,30,.22));animation:terbang 24s ease-in-out infinite}
+.rama svg{position:absolute;top:0;width:13px;height:22px;animation:kepak .5s ease-in-out infinite alternate}
+.rama svg:first-child{left:0;transform-origin:100% 50%}.rama svg:last-child{left:13px;transform-origin:0 50%;animation-name:kepak2}
+@keyframes kepak{from{transform:none}to{transform:scaleX(.28)}}
+@keyframes kepak2{from{transform:scaleX(-1) translateX(0)}to{transform:scaleX(-.28)}}
+.rama svg:last-child{transform-origin:50% 50%}
+@keyframes terbang{0%,100%{transform:translate(4cqw,78cqh) rotate(18deg)}14%{transform:translate(1cqw,52cqh) rotate(-8deg)}28%{transform:translate(9cqw,30cqh) rotate(24deg)}42%{transform:translate(52cqw,8cqh) rotate(62deg)}56%{transform:translate(88cqw,24cqh) rotate(12deg)}70%{transform:translate(91cqw,50cqh) rotate(-14deg)}84%{transform:translate(84cqw,80cqh) rotate(-40deg)}92%{transform:translate(44cqw,94cqh) rotate(-72deg)}}
+.jambak{position:absolute;bottom:-26px;width:104px;height:auto;transform-origin:50% 90%;animation:lambai 4.6s ease-in-out infinite alternate}
+#doa .jambak{bottom:5px}
+@media(max-width:375px){.hidup .jambak{width:88px}}
+.jambak.l{left:-46px}.jambak.r{right:-46px;animation-duration:5.4s;animation-delay:-2s}
+@keyframes lambai{from{transform:rotate(-5deg) translateY(2px)}to{transform:rotate(5deg) translateY(-2px)}}
+.sulur{transform-origin:50% 0;animation:buaian 6s ease-in-out infinite alternate}.sulur.r{animation-duration:7.2s;animation-delay:-3s}
+@keyframes buaian{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+#doa>.sulur{max-width:none;margin:0}
+.rehat *{animation-play-state:paused!important}
+#sisi{display:none}
+@media(min-width:760px){
+ #sisi{display:block;position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none;container-type:size}
+ #sisi .corak{opacity:.34}
+ #sisi .gugur{width:17px;height:21px}#sisi .bintik{width:13px;height:13px}
+ #sisi .juntai2{position:absolute;top:-10px;width:44px;height:min(74vh,620px);object-fit:cover;object-position:top;opacity:.9;transform-origin:50% 0;animation:buaian 6.5s ease-in-out infinite alternate;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+ #sisi .jambak{width:clamp(170px,19vw,290px);bottom:-46px;filter:drop-shadow(0 8px 10px rgba(80,60,40,.22))}
+ #sisi .jambak.l{left:-34px}#sisi .jambak.r{right:-34px}
+ #sisi .jambak.l2{left:clamp(80px,11vw,190px);bottom:-92px;width:clamp(150px,16vw,240px);animation-duration:5.8s}#sisi .jambak.r2{right:clamp(80px,11vw,190px);bottom:-92px;width:clamp(150px,16vw,240px);animation-duration:5s}
+ #sisi .rama{width:34px;height:29px}#sisi .rama svg{width:17px;height:29px}#sisi .rama svg:last-child{left:17px}
+}
+@media (prefers-reduced-motion:reduce){.gugur,.bintik,.rama{display:none}}
+</style>
 <section class="helai" id="jemputan">
   <img class="sulur l" src="sulur-kiri.webp" alt=""><img class="sulur r" src="sulur-kanan.webp" alt="">
   <p class="ar" lang="ar" dir="rtl" style="font-size:22px;line-height:1.6">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
@@ -418,6 +457,20 @@ function hidupkan(){
   jalan();
 }
 if(!pelan.matches)gambar.decode().then(hidupkan).catch(()=>{kanvas.hidden=true;gambar.style.visibility=''});
+
+/* hiasan bergerak di ruang bawah kad dan kiri kanan skrin */
+{
+ const sayap='<svg viewBox="0 0 13 22" aria-hidden="true"><path d="M13 11C11 3 5-1 1.500 2-.8 5 2 10.500 13 11Z" fill="#e9cf98" stroke="#a87a3e" stroke-width=".8"/><path d="M13 11C6 11 1.500 14 3 18.500 5 22.500 11 19 13 11Z" fill="#f6e7c6" stroke="#a87a3e" stroke-width=".8"/><circle cx="4.500" cy="5" r="1.300" fill="#fffaf0"/></svg>';
+ const rama=(d,s)=>`<div class="rama" style="animation-delay:${d}s;animation-duration:${s}s">${sayap}${sayap}</div>`;
+ const gugur=(n,k)=>Array.from({length:n},(_,i)=>`<b class="gugur" style="left:${(i*37+k*13+5)%94}%;animation-duration:${14+(i*5+k)%8}s;animation-delay:${-(i*3.7+k*1.9)}s;opacity:${.6+i%3*.15}"></b>`).join('');
+ const bintik=(n,k)=>Array.from({length:n},(_,i)=>{const x=(i*.618+k*.23)%1*24;return `<b class="bintik" style="left:${i%2?x:97-x}%;top:${6+(i*29+k*17)%88}%;animation-delay:${-i*.9}s;animation-duration:${3.6+i%4*.7}s"></b>`}).join('');
+ const jambak='<img class="jambak l" src="bunga.webp" alt=""><img class="jambak r" src="bunga.webp" alt="">',corak='<div class="pudar"><div class="corak"></div></div>';
+ const mata=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('rehat',!e.isIntersecting)),{rootMargin:'80px'});
+ ['jemputan','butiran','doa','akhir'].forEach((id,k)=>{const e=$(id);
+  if(!e.querySelector('.sulur'))e.insertAdjacentHTML('afterbegin','<img class="sulur l" src="sulur-kiri.webp" alt=""><img class="sulur r" src="sulur-kanan.webp" alt="">');
+  e.insertAdjacentHTML('afterbegin',`<div class="hidup" aria-hidden="true">${corak}${k?jambak:''}${bintik(10,k)}${gugur(7,k)}${rama(-k*7-3,24+k*2)}</div>`);mata.observe(e)});
+ document.body.insertAdjacentHTML('beforeend',`<div id="sisi" aria-hidden="true"><div class="corak"></div><img class="juntai2" style="left:3%" src="sulur-kiri.webp" alt=""><img class="juntai2" style="left:15%;height:min(46vh,400px);animation-delay:-3s" src="sulur-kanan.webp" alt=""><img class="juntai2" style="right:3%;animation-delay:-2s" src="sulur-kanan.webp" alt=""><img class="juntai2" style="right:15%;height:min(46vh,400px);animation-delay:-5s" src="sulur-kiri.webp" alt=""><img class="jambak l2" src="bunga.webp" alt=""><img class="jambak r2" src="bunga.webp" alt="">${jambak}${bintik(18,2)}${gugur(16,1)}${rama(-4,30)}${rama(-19,34)}</div>`);
+}
 
 /* RSVP: disimpan terus untuk dashboard keluarga; WhatsApp jika simpanan gagal */
 const DATA='https://dashboard-kahwin-default-rtdb.asia-southeast1.firebasedatabase.app/rsvp-bertandang';
